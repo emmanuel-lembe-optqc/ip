@@ -1,0 +1,23 @@
+\section{Feature-by-feature support table (map v7.1, 2026-12-21)}
+\begin{longtable}{@{}p{0.08\linewidth}p{0.36\linewidth}p{0.30\linewidth}p{0.18\linewidth}@{}}\toprule
+Feature & Element & Map entry / ER id & Support\\\midrule\endhead
+1 & U2a / U2b construction & Chapter 6 principle (Bell pair + Bell measurement + frame) & \lD\\
+1 & U2a / U2b performance & none (pre-fix, not registered) & UNSUPPORTED\\
+2 & passive parity read of patch data & Sec.~6.1; M10, M10b, M10c; \er{PR-1}, \er{PR-18}, \er{PR-10}, \er{PR-15} & \lD{} + \lN{} (shift-model executor)\\
+3 & zero storage & assumption of every read row & \lA\\
+3 & fusion route, storage result (cell 2) & none & UNSUPPORTED\\
+4 & soft information in decoding & M8, M42; \er{GS-6}, \er{FC-13} & \lN\\
+4 & selection gain & M10b (resource share 0.158 / 0.305; \er{PR-10}, \er{PR-13} PROV) & UNSUPPORTED as a gain\\
+5 & C-net resource, counts, passivity & Sec.~6.1, Figures 6.1, 6.2; 256-branch check & \lD\\
+5 & unbalanced (2/3) Bell measurement & none & UNSUPPORTED\\
+6 & sign-lift condition; BB144, BB288 lift & M27a & \lD\\
+6 & weight $\le 4$; other codes' lifts & none (outer code of the map has weight 6) & UNSUPPORTED\\
+5b & construction checks 16/16, 256/256, 320/320 & none & UNSUPPORTED\\
+5b & teleported CNOT performance & M10d; \er{SB-18} & \lN, $\din=3$ only\\
+5c & selection in the window, defer-on-reject & none as an advantage & UNSUPPORTED\\
+5d & no passive injection; Clifford-limited factory; C-net what-if floor & M11, M18; \er{FM-21}, \er{FM-34} & \lD{} + \lN\\
+5d & passive factory rate at measured read excess & none (M18 ``does not say'') & UNSUPPORTED\\
+5e & SIMD factory on BB logicals & M43 (fold-H only) & UNSUPPORTED\\
+5f & residual-variance priors & M16 & \lN{} + \lD\\
+5g & one-shot multi-check resource & none & UNSUPPORTED\\
+\bottomrule\end{longtable}

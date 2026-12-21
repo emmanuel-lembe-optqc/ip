@@ -1,0 +1,150 @@
+% Rewritten body of the invention disclosure, aligned with mechanism map v7.1 (2026-12-21).
+% DRAFT FOR USER AND PATENT-COUNSEL REVIEW. Feature identities (1-6, 5b-5g) and their scope are kept; no feature added or broadened.
+\section*{DRAFT FOR USER AND PATENT-COUNSEL REVIEW}
+This is the rewritten body (2026-12-21). Every technical statement below is a statement of mechanism map v7.1
+(map section named) with its label; numbers come only from the registry of established results (ER ids, with
+conditions). Statements the map does not support are kept, marked \textbf{UNSUPPORTED in map v7.1: user
+decision}. The original text is Part III, unchanged. Not a legal document; no patentability opinion.
+
+\section{Field}
+Fault-tolerant quantum computing on time-multiplexed continuous-variable optical processors (quad-rail lattice,
+QRL, as in the MoQuren processor; map Chapter 2) with Gottesman--Kitaev--Preskill (GKP) qubits and all-optical
+feed-forward (AOFF), using GKP surface-code patches (inner code, distance $\din$) on one or several coupled
+processors, and outer codes over those patches (map Chapters 3 and 5). Near-term MoQuren has a 5.2\dB{} source
+(4.5\dB{} effective) and no GKP sources, no AOFF and no PSA: every statement below concerns an assumed future
+machine \lA.
+
+\section{Problem}
+Reading a parity of several encoded patches, or applying a logical two-patch gate, normally uses two-mode
+entangling gates (CNOT / CZ, on GKP modes the SUM gate) between data and an ancilla resource. On the QRL:
+\begin{itemize}
+\item every entangling gate adds variance to the modes it touches and every long-delay-line pass adds variance to
+ all waiting modes (map M1--M4, Chapters 2--3) \lD{} with shift-model evidence \lN;
+\item a resource made with gates carries the gate damage into the data it is consumed with (map M14,
+ ``damage follows the patch'') \lD;
+\item a tree of gates has hooks: against hooks of size $c$ a distance-$d$ code keeps distance $d/c$ (map M6) \lD.
+\end{itemize}
+The original statements ``loses to the bare $d=3$ surface code by more than $\sim50\times$'' and ``full
+verification does not rescue it'' are not map statements: \textbf{UNSUPPORTED in map v7.1: user decision}
+(they rest on pre-fix numbers, see the change log).
+
+\section{Idea (summary)}
+Remove the entangling gates from the data path and from the resource preparation:
+(a) couple data patches to prepared resources only through beam-splitter Bell measurements (one 50:50 beam
+splitter, homodyne detection of both quadratures, analog values kept for the decoder);
+(b) prepare the parity-carrying resources without entangling gates: GKP Bell pairs from qunaughts on beam
+splitters and one passive partner network with homodyne detectors (the C-net construction, map Section 6.1);
+(c) use the analog homodyne values as per-shot soft information in decoding (map Chapter 4).
+Uses: U1 parity reads of outer-code checks over inner patches (teleported parity read, map Chapter 6); U2a
+passive transfer of a logical patch between processors through a beam-splitter Bell pair; U2b nonlocal CNOT from
+one passive Bell pair plus local transversal CNOTs (a CNOT by teleportation cannot be fully passive).
+
+\section{Why this is native to the QRL}
+On the QRL every gate is measurement based: beam splitters and homodyne detection are the native primitives
+(map Chapter 2, Figure 2.1, whose beam-splitter pairing was checked against the emulator model in v7.1). A Bell
+measurement against a beam-splitter Bell pair uses only those primitives and a Pauli frame. ``Passive'' means no
+entangling gate, not noise-free: a Bell measurement adds the variances of the two modes and of two homodynes,
+$v_{\rm hd}=(1-\eta_{\rm hd})/(2\eta_{\rm hd})$ each (map M10) \lD. U2b uses one local CNOT row; its expected value
+is reach (non-adjacent patches), not lower error \lC.
+
+\section{Embodiment}
+\paragraph{C-net parity resource and read (map Section 6.1; Figures of Part I).} Per mode position $k$ of the $w$
+data patches $D_1..D_w$: $2w$ GKP Bell pairs $(A_i,a_i)$, $(B_i,b_i)$ from $4w$ qunaughts, one 50:50 beam splitter
+each; the $2w$ partners pass one passive network, a 50:50 beam splitter on each $(a_i,b_i)$
+($d_i=(a_i-b_i)/\sqrt2$, $g_i=(a_i+b_i)/\sqrt2$) and a tree of $w-1$ beam splitters on the $g_i$; the $d_i$ and
+the root are $q$-homodyned, the $w-1$ tree differences $p$-homodyned. These values measure
+$\{Z_{a_i}Z_{b_i}\ (w),\ X_{a_i}X_{b_i}X_{a_j}X_{b_j}\ (w-1),\ Z_b^{\otimes w}\ (1)\}$; the $q$- and $p$-measured
+spans are orthogonal and complementary, so one real orthogonal matrix, the same on $q$ and $p$, realises the
+network (passive) \lD. The far ends then carry $R_w$, the Choi state of the weight-$w$ parity projector, with a
+Pauli frame given by the outcomes (stabiliser simulation of all 256 outcome branches at $w=4$) \lD. No
+displacement is fed forward. The $A_i$ wait at least one inner round on the QRL; each $D_i$ is Bell-measured
+against $A_i$ (one 50:50 beam splitter, $q$ and $p$ homodynes); the parity is $c=m+\sum_i z_i$; the $B_i$ carry the
+data on. Counts per position \lD: $4w$ qunaughts, $5w-1$ beam splitters, $4w$ homodynes ($w=2$: 8, 9, 8; $w=6$:
+24, 29, 24). The simulated sum tree is the pairwise tree with unequal ratios ($\tfrac23{:}\tfrac13$ at the root
+for $w=6$).
+\paragraph{Optics values.} All dedicated-optics values are assumptions \lA: beam splitters 0.995 / 2\,mrad,
+homodyne efficiency 0.99, zero storage of the resource, qunaught sources. The simulated read is most sensitive
+to the homodyne efficiency, then the beam-splitter loss, then storage (\er{PR-5}, \er{PR-17}; shift-model
+executor, $\din=3$; map Section 6.3).
+\paragraph{Variants (original section 4).} (i) fusion-based ``C-hub''; (ii) unbalanced (2/3) beam-splitter Bell
+measurement between a rectangular- and a square-lattice GKP mode; (iii) full-basis partner measurement replacing
+the inner round \lC: \textbf{UNSUPPORTED in map v7.1: user decision} (not treated in the map).
+\paragraph{Outer codes and the sign lift (map M27a, Chapter 5).} A resource that imposes several checks at once
+stays passive only if the $q$-measured and $p$-measured partner combinations are exactly orthogonal: the checks
+must admit signs $0,\pm1$ with $H_XH_Z^{\mathsf T}=0$ over the integers (sign lift) \lD. The BB codes
+$[[144,12,12]]$ and $[[288,12,18]]$ have the sign lift $H_X=[A|B]$, $H_Z=[B^{\mathsf T}|-A^{\mathsf T}]$ \lD. The
+lifts for the other codes of the original list (surface $d=3,5$, $[[16,2,4]]$, $[[64,34,4]]$, $[[16,6,4]]$,
+$[[72,12,6]]$, $[[90,8,10]]$) and the ``weight $\le 4$'' preference are not map statements:
+\textbf{UNSUPPORTED in map v7.1: user decision}. The outer code of the map is BB144 (weight-6 checks); the frame
+error per position at $w=6$ is $8.1\e{-4}$ [7.9, 8.3]$\e{-4}$ (mode level, tree network, \er{PR-15}, map M10c).
+\paragraph{Decoding.} BP-OSD / BP-LSD with per-shot analog priors (map Chapter 4); the priors of a Bell reading
+must be the post-teleportation residual variance of the read mode (map M16, decoder-prior fix).
+
+\section{Evidence (map Chapters 5--8; shift-model executor unless stated; $\din=3$, 20\dB{} / $\Dgkp$ 0.10, AOFF idealized \lA, optics \lA)}
+\begin{itemize}
+\item Weight-4 C-net read against the best CNOT-tree read, total per-read failure: 0.180 [0.171, 0.190]
+ (Z 0.147, X 0.256); six back-to-back reads $E_6/(6E_1)=0.913$ [0.849, 0.985] (\er{PR-1}, \er{PR-18}, map M10).
+ Not a comparison with lattice surgery; not $\din=5$; not 22\dB{} / $\Dgkp$ 0.15.
+\item Read excess $\din=5$ over $\din=3$: 0.36 [0.25, 0.47] (weight-4 Z read, fixed priors, \er{PR-10}, map M10b).
+\item Passive teleported CNOT against the transversal CNOT: 0.561 [0.516, 0.611] (20\dB{} / 0.10), 0.917 [0.843,
+ 0.998] (22\dB{} / 0.15), $\din=3$ only, per CNOT location (\er{SB-18}, map M10d).
+\item Read variance equals memory variance for $w=2..6$ (full-cluster engine, variance level, \er{CL-7},
+ \er{CL-9}--\er{CL-11}, map M40).
+\item Outer code over passively read patches: BB144 memory upper side $3.19\e{-6}$ ($\din=3$), $6.338\e{-7}$
+ ($\din=5$) per logical per inner round, hard decoding, $\Kcad=6$ (\er{BB-13}, \er{BB-14}, map M19); $10^{-6}$ is a
+ reference level, never a target.
+\item C-net two-block layer of BB144: decoder of record R0 $7.4\e{-7}$ per layer; the misses are a decoder effect
+ (map M32, \er{TB-4}; intrinsic layer model \lC, inputs provisional).
+\item Not supported by the map and not quoted: cell 1 / cell 2 values, U2a / U2b / stage B / stage C ratios, the
+ $\din=5$ transfer values, the outer-code ``$\sim6\times$ / within $\sim16\times$'' statements (pre-fix or not
+ registered; map Appendix A).
+\end{itemize}
+
+\section{Planned work}
+Superseded by the map's open-work list (map Chapter 12).
+
+\section{Prior art}
+Unchanged from the original (Part III, section 7); the scan is now \texttt{IP/prior\_art/}. Not re-checked.
+
+\section{Candidate distinguishing features (identities kept; for the attorney to assess; not claims)}
+\begin{enumerate}
+\item[1.] Passive transfer of logical patches through a beam-splitter Bell pair (U2a) and the nonlocal CNOT from
+ that pair with local CNOTs (U2b). Construction \lD{} (map Chapter 6 principle). Performance:
+ \textbf{UNSUPPORTED in map v7.1: user decision} (U2a / U2b values are pre-fix and not registered).
+\item[2.] Parity reads of surface-code / outer-code data through passive Bell coupling between coupled
+ time-multiplexed CV processors (U1). Supported: construction \lD{} and \er{PR-1}, \er{PR-18}, \er{PR-10},
+ \er{PR-15} (map M10--M10c).
+\item[3.] Resource preparation without entangling gates and with zero storage (``fuse and use''). Zero storage is
+ an assumption of every registered read row \lA; the fusion route and its storage result:
+ \textbf{UNSUPPORTED in map v7.1: user decision}.
+\item[4.] Analog selection of resources and outcomes in combination with 1--3. Soft decoding is supported
+ (map M8, M42: \er{FC-13}); a selection gain is not (map M10b: resource share of the excess 0.158 / 0.305; the
+ ``10--80$\times$'' basis is withdrawn).
+\item[5.] The passive parity resource C-net (Bell pairs, one passive partner network, homodynes, digital frames;
+ no fusion of delivered modes, no squeezing), applied transversally to surface-code patches. Supported (map
+ Section 6.1, Figures 6.1, 6.2). The unbalanced (2/3) Bell measurement: \textbf{UNSUPPORTED in map v7.1: user
+ decision}.
+\item[6.] Outer-code choice by the integer sign-lift condition. Supported as a condition \lD{} and for BB144 /
+ BB288 (map M27a); ``check weight $\le 4$'' is \textbf{UNSUPPORTED in map v7.1: user decision} (the map's outer
+ code has weight 6).
+\item[5b.] Passive CSS Clifford resources for gate teleportation between patches. Construction checks (resource
+ 16/16, teleport 256/256, random circuits 320/320) are not in the map: \textbf{UNSUPPORTED in map v7.1: user
+ decision}; performance: \er{SB-18} (map M10d), $\din=3$ only.
+\item[5c.] Selection of passive resources inside the projection window without storage; defer-on-reject;
+ scheduler rule. Structure only; no gain supported (map M10b); \textbf{UNSUPPORTED in map v7.1: user decision}
+ as an advantage.
+\item[5d.] Distillation factory whose Clifford layer is passive (PPM form with C-net reads). Map: magic enters
+ only by GKP injection (M18, \lD); the surface factory is Clifford-limited at the registered CNOT noise
+ (\er{FM-21}); the C-net what-if arm has a $\delta_{\rm eff}$-independent floor for CCZ8 and L2 (\er{FM-34}); a
+ block-level BB144 factory ledger exists (map Chapter 8). A passive factory rate at measured read excess:
+ \textbf{UNSUPPORTED in map v7.1: user decision}.
+\item[5e.] ``SIMD'' factory on the logicals of one BB block: idea only; the map has no addressed single-logical
+ gate (M43: transversal H is a fold-H on all 12 logicals) \textbf{UNSUPPORTED in map v7.1: user decision}.
+\item[5f.] Decoder prior of passive Bell readings: post-teleportation residual variance (map M16); supporting
+ detail, standard modelling.
+\item[5g.] One passively prepared multi-check resource per distillation round: not in the map,
+ \textbf{UNSUPPORTED in map v7.1: user decision}.
+\end{enumerate}
+
+\section{Disclosure status and dates; inventors}
+Unchanged from the original (Part III, sections 9 and 10); old paths \texttt{ip/...} now read \texttt{IP/<topic>/...}.
