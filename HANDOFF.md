@@ -1,7 +1,7 @@
-# HANDOFF (IP folder)
-Done 2026-12-21: 7 documents moved from ip/ (stubs left), unmodified copies committed, TeX editions with alignment
-(Part I) and change logs built to pdf/.
-Not done: (1) a full rewrite of the body of the disclosure and of the claim inventory in the map's notation
-(Part II is still the original text; Part I and the change log say what holds); (2) the two superseded memos
-are not typeset (Japanese text; kept as .md); (3) MANIFEST section B items wait for the user; (4) the 14 files
-that cite ip/ paths were not edited (MANIFEST section F); (5) the audits were not re-run for the 2026-12 state.
+# HANDOFF (IP folder) -- 2026-12-21 (Opus, after map v7.1)
+Done: 7 documents moved from ip/ (unmodified copies = commit ad19dcb, sha verified); TeX editions aligned with map v7.1;
+disclosure and claim inventory bodies rewritten (Part II; DRAFT FOR USER AND PATENT-COUNSEL REVIEW; originals = Part III);
+Neon 2026-11-29 draft: verified items merged into the claim inventory, others listed (claims/*_neon_merge_v71.tex);
+superseded memos typeset (pdf/*_typeset.pdf, `make memos`); old ip/ folder: see MANIFEST section G.
+For the user: every "UNSUPPORTED in map v7.1: user decision" mark in the two rewritten documents (support tables list them).
+Not done: audits not re-run for the 2026-12 state; prior-art scan not re-run; MANIFEST section B items (plans/paper/ip_passage_audit.md) wait for the user.

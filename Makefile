@@ -6,3 +6,8 @@ all:
 	mkdir -p build pdf
 	for d in $(DOCS); do TEXINPUTS=common:.: BIBINPUTS=common: latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build $$d.tex >/dev/null || { echo FAILED $$d; exit 1; }; cp build/`basename $$d`.pdf pdf/; done
 .PHONY: all
+# Superseded bilingual memos (lualatex, CJK fallback font); the _typeset.tex files are committed sources: make memos
+memos:
+	mkdir -p build/lua pdf
+	for m in ip_memo_unit_leader_typeset ip_memo_unit_leader_v1_typeset; do lualatex -interaction=nonstopmode -halt-on-error -output-directory=build/lua memos/$$m.tex >/dev/null && lualatex -interaction=nonstopmode -halt-on-error -output-directory=build/lua memos/$$m.tex >/dev/null && cp build/lua/$$m.pdf pdf/ || { echo FAILED $$m; exit 1; }; done
+.PHONY: memos
