@@ -1,15 +1,15 @@
-% Shared alignment block: definitions, notation and evidence exactly as in mechanism map v7.0 (commit 96ebe1e).
+% Shared alignment block: definitions, notation and evidence exactly as in mechanism map v7.1 (tag v7.1, 2026-12-21; audited).
 \section{Labels and notation (as in the mechanism map)}
 Labels: \lD{} derivation; \lN{} numerical evidence, model named; \lL{} cited literature; \lA{} assumption (all
 hardware values of other teams); \lC{} conjecture; \logged{} = only in the chronological log.
 \er{XX-n} = row of the registry of established results. Rare events are quoted as one-sided 95\,\% bounds.
 Conventions: $\hbar=1$, vacuum variance $1/2$; GKP width $\Dgkp$ (peak variance $\Dgkp^2/2$); dB = source
-squeezing; 20\dB{} / $\Dgkp$ 0.10'' names an operating point; $\din$ = inner code distance; $w$ = weight of a
+squeezing; ``20\dB{} / $\Dgkp$ 0.10'' names an operating point; $\din$ = inner code distance; $w$ = weight of a
 read; QRL = quad-rail lattice (our processor); BS = beam splitter; HD = homodyne detector;
 AOFF idealized = $\etaT=T=0.999$ \lA. Near-term MoQuren: 5.2\dB{} source, 4.5\dB{} effective, no GKP sources, no
 AOFF, no PSA. GKP-source results are indicative (simplified models). $10^{-6}$ is a reference level, never a target.
 
-\section{The read, as the map states it (map Chapter 6)}
+\section{The read, as the map states it (map Chapter 6, Figures 6.1 and 6.2)}
 Symbols: $D_i$ data patch $i=1..w$; $(A_i,a_i)$, $(B_i,b_i)$ the two GKP Bell pairs of $D_i$ (far ends $A_i$,
 $B_i$ on the QRL, partners $a_i$, $b_i$ in the partner network); $d_i=(a_i-b_i)/\sqrt2$, $g_i=(a_i+b_i)/\sqrt2$;
 $m$ the frame bit (value of $Z_b^{\otimes w}$); $z_i$ the Z-type outcome of the Bell measurement of $D_i$ against
@@ -40,7 +40,15 @@ Read excess $\din=5$ over $\din=3$: 0.36 [0.25, 0.47] & weight-4 Z read, fixed p
 Frame error per position at $w=6$: $8.1\e{-4}$ [7.9, 8.3]$\e{-4}$ (mode level) & tree network, BS 0.995 / 2\,mrad \lA, $\eta_{\rm hd}$ 0.99 \lA & \er{PR-15}\\
 Passive teleported CNOT / transversal CNOT: 0.561 [0.516, 0.611] (20\dB{} / 0.10); 0.917 [0.843, 0.998] (22\dB{} / 0.15) & $\din=3$ only, per CNOT location, totals & \er{SB-18}\\
 Read variance equals memory variance for $w=2,3,4,6$ (ratio within [0.99, 1.01]) & full-cluster engine, variance level, $\din=3$ & \er{CL-7}, \er{CL-9}--\er{CL-11}\\
+BB codes $[[144,12,12]]$, $[[288,12,18]]$ have a sign lift $H_X=[A|B]$, $H_Z=[B^{\mathsf T}|-A^{\mathsf T}]$ \lD & map M27a & derivation\\
+BB144 memory, upper side $U_A$ per logical per inner round: $3.19\e{-6}$ ($\din=3$), $6.338\e{-7}$ ($\din=5$) & hard BP-OSD, $\Kcad=6$, Z class; ``bound above $10^{-6}$'' = not certified below & \er{BB-13}, \er{BB-14} (map M19)\\
+Gauged PPM-2 ($\deg 6$) over matched memory: 1.42 [1.34, 1.51] ($\din=3$ node B), 1.83 [1.62, 2.07] ($\din=5$ node U) & phenomenological outer model \lC, per operation & \er{FC-4}, \er{FC-6} (map M36)\\
+Per-shot analog-gap priors on the data columns, PPM-2 sector E: soft / hard 0.110 [0.090, 0.132] & BB144 $\din=3$ node B, $\Kcad=6$ & \er{FC-13} (map M42)\\
+C-net two-block layer: decoder of record R0 $7.4\e{-7}$ per layer, a strong decoder (Dec2Blk, not of record) $3.3\e{-10}$ point & intrinsic layer model \lC, $\din=3$, inputs provisional & \er{TB-4} (map M32)\\
+No passive injection: passive reads and Pauli frames act on stabiliser states only \lD; the surface factory is Clifford-limited at the registered CNOT noise & factory MC, $d_s=3,5$ & \er{FM-21} (map M11, M18)\\
 \bottomrule\end{tabular}\end{center}
 Not to be stated: a comparison with lattice surgery; any $\din=5$ read ratio; hardware language of the form
-requires / needs / threshold''; limits for GKP sources; any value of the original text that is not in this table
+``requires / needs / threshold''; limits for GKP sources; any value of the original text that is not in this table
 (see the change log of the document).
+
+The QRL signal flow (map Figure 2.1) was checked in map v7.1 against the emulator's own beam-splitter model; the read figures above are those of map v7.1 (unchanged from v7.0, re-counted: 9 / 8 and 29 / 24).
