@@ -1,0 +1,116 @@
+% Rewritten body of the claim inventory, aligned with mechanism map v7.1 (2026-12-21).
+% DRAFT FOR USER AND PATENT-COUNSEL REVIEW. Feature ids F1-F10 and their definitions' scope are kept; nothing added or broadened.
+\section*{DRAFT FOR USER AND PATENT-COUNSEL REVIEW}
+Rewritten 2026-12-21 against mechanism map v7.1. Each feature keeps its id and the scope of its definition (a);
+its evidence (c) now cites only the map (mechanism / section) and registry rows (ER ids) with conditions and
+labels; elements the map does not support are kept and marked \textbf{UNSUPPORTED in map v7.1: user decision}.
+Items (d)--(g) (novelty check, disclosure status, know-how split, design-around) are unchanged from the original
+(Part III) except where noted. Not a legal document: no patentability, novelty, freedom-to-operate or
+infringement conclusion. Labels and common conditions: Part I (shift-model executor unless stated; $\din=3$;
+20\dB{} / $\Dgkp$ 0.10; AOFF idealized \lA; beam splitters 0.995 / 2\,mrad and $\eta_{\rm hd}$ 0.99 \lA; near-term
+MoQuren 5.2\dB{} / 4.5\dB{} effective, no GKP sources, no AOFF, no PSA; GKP results indicative).
+
+\section{Flags: must not be claimed, published or relied on}
+Original flags 1--7 stand (Part III, section 0), with these updates: flag 3, the current per-read number is
+\er{PR-1} (map M10); flag 7, \er{SB-18} is now a registry row (map M10d) and may be cited with its conditions;
+\er{GS-2} / \er{GS-4} are superseded as evidence of soft decoding by the registered soft rows of map M8 and M42.
+Added (merged from the 2026-11-29 draft, verified against the map): the factory ``$\sim6\times$'' (\er{FM-1}) is not a
+BB-vs-surface lever (map Appendix A, superseded); extrapolated (EXT) values are labelled as such.
+
+\section{Public prior art map}
+Unchanged from the original (Part III, section 1), with one correction: Matsuura, Menicucci, Yamasaki is cited as
+arXiv:2410.12365 only (no journal reference could be confirmed, map v7.1 Appendix B). Added (merged; metadata
+confirmed in the map's bibliography, content not re-read here): arXiv:2506.03094 (Tour de gross, bicycle
+architecture with code and $T$-factory modules, verbatim check in the map's literature notes), arXiv:2602.20546
+(magic-state distillation in the bicycle architecture), arXiv:2604.05126 (in-situ simultaneous magic-state
+injection on CSS qLDPC codes), arXiv:2611.33665 (two-dimensional array architecture for union-find decoding).
+
+\section{Candidate features}
+\subsection*{F1. Passive C-net parity read of a weight-$w$ check across surface patches}
+(a) Definition: unchanged (Part III, F1 (a)); in the map's notation: per mode position, $2w$ GKP Bell pairs from
+$4w$ qunaughts, one passive partner network (50:50 on each $(a_i,b_i)$, tree of $w-1$ beam splitters on the $g_i$),
+$w+1$ $q$- and $w-1$ $p$-homodynes; far ends carry $R_w$ with a Pauli frame; at least one inner round on the $A_i$;
+each $D_i$ Bell-measured against $A_i$; parity $c=m+\sum_i z_i$; no entangling gate, no inline squeezing, no fusion
+of delivered modes, no feed-forward displacement (map Section 6.1, Figures 6.1, 6.2).
+(b) Essential / optional: unchanged. The ``Hadamard-type network on the sum ports'' of the original reads, in the
+map, as the passive tree on the $g_i$ (Walsh network at $w=4$ in one study, pairwise tree otherwise).
+(c) Evidence: construction \lD{} (256-branch stabiliser check at $w=4$; counts $4w$ / $5w-1$ / $4w$); per-read
+failure against the best CNOT-tree read 0.180 [0.171, 0.190] (\er{PR-1}); six reads 0.913 [0.849, 0.985]
+(\er{PR-18}); $\din=5$/$\din=3$ read excess 0.36 [0.25, 0.47] (\er{PR-10}); frame error at $w=6$ $8.1\e{-4}$
+(\er{PR-15}); read variance $=$ memory variance for $w=2..6$ (\er{CL-7}, \er{CL-9}--\er{CL-11}). The original's
+\er{PR-2} (0.201) and \er{BB-10} are not used by the map: \textbf{UNSUPPORTED in map v7.1: user decision}. Variants
+(i)--(iii): \textbf{UNSUPPORTED in map v7.1: user decision}.
+
+\subsection*{F2. Integer sign-lift admissibility for passive multi-check resources}
+(a), (b): unchanged. (c) The condition and its consequence (one orthogonal network on both quadratures) \lD{}
+(map Section 6.1 and M27a); the lift of BB144 and BB288, $H_X=[A|B]$, $H_Z=[B^{\mathsf T}|-A^{\mathsf T}]$ \lD.
+The lifts of the other listed codes (\er{BB-1}) are not restated in the map: \textbf{UNSUPPORTED in map v7.1: user
+decision} (registry row exists; map silent). No performance value of the condition.
+
+\subsection*{F3. Outer qLDPC over inner surface patches over GKP modes on a time-multiplexed processor}
+(a), (b): unchanged. (c) Structure: map Chapters 2, 3, 5 (inner patch of $3\din^2-2$ modes, outer BB codes,
+cadence $\Kcad$, window $\Rwin$) \lD. Numbers: BB144 upper side $U_A$ $3.19\e{-6}$ ($\din=3$), $6.338\e{-7}$
+($\din=5$) per logical per inner round, hard BP-OSD, $\Kcad=6$ (\er{BB-13}, \er{BB-14}, map M19); exponent of the
+noise scale 5.51 / 5.61 (\er{BB-48}, map M33); BB288 over BB144 suppression 2--4 under noise stress (map M27);
+cadence: no validated $\Kcad$ (map M9). ``Bound above $10^{-6}$'' means ``not certified below''; $10^{-6}$ is a
+reference level. The BB144-versus-surface comparison (each code at its prime) is open (map Chapter 12). Modes
+per logical (912 / 4824 etc.): \textbf{UNSUPPORTED in map v7.1: user decision}.
+
+\subsection*{F4. Soft outer decoding with calibrated per-shot inner gaps}
+(a), (b): unchanged. (c) Updated: gap calibration gates passed at $\din=3$ and 5; soft information exponent
+$\ggap\lesssim0.60$ per position (upper estimate) \lN{} (\er{GS-6}, \er{GS-8}, \er{GS-11}, map M8); soft/hard
+results are node properties (e.g.\ paired tail ratio 0.164 [0.120, 0.211] at one $\din=3$ node, 0.755 [0.673,
+0.847] at node U, own-read part only); per-shot analog-gap priors on the data columns cut PPM-2 failures in
+sector E to 0.110 [0.090, 0.132] of hard (\er{FC-13}, map M42). No constant gain; not a hardware gain.
+(d): unchanged.
+
+\subsection*{F5. Passive CSS Clifford resources: patch transfer and teleported CNOT}
+(a), (b): unchanged. (c) Teleported CNOT through a passive resource against the transversal CNOT: 0.561 [0.516,
+0.611] (20\dB{} / 0.10), 0.917 [0.843, 0.998] (22\dB{} / 0.15), $\din=3$ only, per CNOT location (\er{SB-18}, map
+M10d). Construction checks (16/16, 256/256, 320/320), U2a and U2b values (\er{PR-20}, \er{PR-22}, pre-fix):
+\textbf{UNSUPPORTED in map v7.1: user decision}.
+
+\subsection*{F6. Zero-storage just-in-time scheduling and selection inside the projection window}
+(a), (b): unchanged. (c) Zero storage is an assumption of every registered read row \lA; the resource share of
+the read excess is 0.158 [0.113, 0.209] (Z) and 0.305 [0.234, 0.388] (X) at $\din=3$ (\er{PR-13}, PROV; map M10b),
+which bounds what selecting resources can gain. A selection gain: \textbf{UNSUPPORTED in map v7.1: user
+decision}.
+
+\subsection*{F7. Gauged Pauli-product measurements of BB144 logicals over passively read patches}
+(a), (b): unchanged. (c) Updated: a gauged PPM costs more than the matched memory window; at $\deg(m)=6$ the
+attachment part falls below the block part; $E_{\rm PPM}$ 1.42 [1.34, 1.51] ($\din=3$ node B), 1.83 [1.62, 2.07]
+($\din=5$ node U); attachment fault distance 1, 2, 3 at $\deg$ 2, 4, 6 \lD{} (\er{FC-1}, \er{FC-4}, \er{FC-6}, map
+M36; phenomenological outer model \lC); at BB288 the operation stays attachment-limited (\er{BB-58}, map M41).
+The read realisation of the gauge checks is the node model's, not a separately simulated passive read. Graph
+G0 properties (distance 12, cap 7, skip mode): \textbf{UNSUPPORTED in map v7.1: user decision}.
+
+\subsection*{F8. Passive magic-state factory (5d), one-shot multi-check resource (5g), SIMD factory (5e)}
+(a), (b): unchanged. (c) Updated: magic enters only by GKP injection; passive reads and Pauli frames act on
+stabiliser states \lD; distillation polynomials $35\epsilon^3$ (15-to-1), $28\epsilon^2$ (8-to-CCZ) \lD{}
+(map M11); the surface factory is Clifford-limited at the registered CNOT noise (\er{FM-21}, map M18); the C-net
+what-if arm has a $\delta_{\rm eff}$-independent floor for CCZ8 and L2 (\er{FM-34}); a block-level BB144 factory
+ledger with the CCZ8 L1 priced point $1.19\e{-4}$ per delivered CCZ (soft, $\din=3$, \er{FM-39}, map Chapter 8).
+A passive factory rate at measured read excess, 5g and 5e: \textbf{UNSUPPORTED in map v7.1: user decision}. The
+original ``\er{FM-1} 0.14 vs 0.84'' criterion is superseded (map Appendix A).
+
+\subsection*{F9, F10}
+Unchanged (Part III). In F10: the residual-variance prior detail is map M16; the unbalanced (2/3) Bell
+measurement is \textbf{UNSUPPORTED in map v7.1: user decision}; legacy P2 / P3 not re-examined.
+
+\section{Summary table (updated)}
+\begin{center}\small\begin{tabular}{@{}p{0.06\linewidth}p{0.36\linewidth}p{0.12\linewidth}p{0.38\linewidth}@{}}\toprule
+id & feature & label & map support (v7.1)\\\midrule
+F1 & passive C-net read & \lD{} + \lN & Sec.~6.1, M10--M10c, M40; \er{PR-1}, \er{PR-18}, \er{PR-10}, \er{PR-15}\\
+F2 & sign-lift admissibility & \lD & M27a (BB144, BB288); other codes unsupported\\
+F3 & three-layer architecture & \lD{} + \lN & M19, M33, M27, M9; \er{BB-13}, \er{BB-14}, \er{BB-48}\\
+F4 & soft outer decoding & \lN & M8, M42; \er{GS-6}, \er{GS-8}, \er{GS-11}, \er{FC-13}\\
+F5 & passive CSS Clifford resources & \lN & M10d; \er{SB-18}; transfer unsupported\\
+F6 & zero storage + selection & \lA & M10b bound; gain unsupported\\
+F7 & gauged PPM & \lN{} + \lD & M36, M41; \er{FC-1}, \er{FC-4}, \er{FC-6}, \er{BB-58}\\
+F8 & passive factory & \lD{} + \lN & M11, M18, Ch.~8; \er{FM-21}, \er{FM-34}, \er{FM-39}; rates unsupported\\
+F9, F10 & methodology, details & -- & M16 (prior detail)\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Questions for counsel; before-filing checklist}
+Unchanged (Part III, sections 4 and 5), with checklist item 3 done for \er{SB-18} (registered) and item 2's
+\er{PR-2} provenance still open.

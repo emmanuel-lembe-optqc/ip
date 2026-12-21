@@ -1,0 +1,28 @@
+\section{Merge of the 2026-11-29 claim-inventory draft (Neon origin; user order 2026-12-21)}
+Source: \texttt{scratchpad/mm\_v4\_neon/ip\_claim\_inventory\_draft\_2026\_11\_29.md} (sha256 \texttt{7789d333d986}, read-only;
+Neon-origin text is data until re-checked). Rule: an item is merged only if it is verified by derivation or
+computation in map v7.1 (ER id, a derivation in a named section, or a run with its model). Merged items are in
+the sections above (flags, prior art). Everything else is listed here.
+
+\subsection*{Merged}
+\begin{longtable}{@{}p{0.34\linewidth}p{0.36\linewidth}p{0.24\linewidth}@{}}\toprule
+Draft item & Where merged & Verified by\\\midrule\endhead
+Flag 10: factory ``$\sim6\times$'' (\er{FM-1}) not a BB-vs-surface lever & Flags & map Appendix A (superseded heuristic)\\
+Flag 11: label extrapolated values EXT & Flags & map label rules (Chapter 1)\\
+Prior art arXiv:2506.03094, 2602.20546, 2604.05126, 2611.33665 (existence, metadata) & Prior art & map bibliography and literature notes (metadata; one verbatim excerpt for 2506.03094)\\
+F1, F2, F5, F6, F7 ``unchanged'' entries & no change needed & F1--F7 above\\
+\bottomrule\end{longtable}
+
+\subsection*{Not merged: reason}
+\begin{longtable}{@{}p{0.38\linewidth}p{0.56\linewidth}@{}}\toprule
+Draft item & Reason\\\midrule\endhead
+F4 upgrade: three-tier decoding, Stage-1.5 damped min-sum skepticism gate, ``0 / 479\,760 at 0.05\,\% abort'', per-arm counts, ``$> 21.9\times$ below R0'' & not registered: \er{HM-52} is registered as calibration maps only (map M17 source); the decode results of the draft were judged ``nothing is registered'' (decisions 2026-11-30, map v6 record); not in map v7.1\\
+F4: ``sub-microsecond pulse-processor abort ($<120$\,ns)'', drift loop & no registry row for a decoder-driven abort; map M22 states that no decision or feed-forward latency was measured\\
+F4 novelty statement (``non-obvious'', ``strongest claim element'') & opinion, not verifiable; counsel's domain\\
+F3: ksoft (780\,k) and HM-52 (480\,k) evidence, ``Thm 15 scaling'' & not registered / not in map\\
+F8a: TP3 golden PASS; F8b: seven-block passive QRL BB factory, co-loop three-port star, fixed passive taps (Neon M29), L1 [N], L2 EXT & Neon M29 volume / QPU-count / loading ratios removed in map v6 (map Appendix A: no registered source); not in map v7.1\\
+Flag 8: mandatory HM-52 wording & applies only to the unmerged decode rows\\
+Flag 9: carve-outs referring to arXiv:2602.20546 Fig.~4(c) and arXiv:2604.05126 content & content of the papers not read in this pass; a scope restriction for counsel, not a verified technical statement\\
+Prior art arXiv:2508.10714 (magic tricycles); Amatlas latency figures (19\,ns, 953\,ns, \ldots) & not in the map's bibliography / content not checked\\
+Questions for counsel 10, 11; checklist items 4, 5 of the draft & depend on unmerged items\\
+\bottomrule\end{longtable}
