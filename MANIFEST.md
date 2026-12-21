@@ -59,3 +59,7 @@ Pointer stubs left at each old path: `ip/<name>.md.moved_to_IP.txt`. Counts: mov
 - plans/paper/ip_passage_audit.md
 - plans/paper/mechanism_paper_safe_2026-11-19.md
 - plans/software/m3_bs_u2_SPEC.md
+
+## G. Old ip/ folder removed (2026-12-21 23:22 JST, user decision 2026-12-21 23:09)
+Verification: ip/ held only the 7 pointer stubs; each of the 7 moved originals has an identical-sha copy in IP/ (d7d761838035, 82a43e3213c2, 2ae1cb8c70c6, 8394c7f3b36d, 1c0fb8153536, e6b42b96e486, 3d07b196c393: all yes); no unique file. ip/ was not under git: backup scratchpad/ip_old_backup_20261221_232252.tar.zst (8 entries, zstd -t OK), then removed.
+Repointed (mechanical path replacement): the 14 files of section F (docs/ files backed up as *.bak_2026-12-21_2323, dated annotation added; 11 plans files committed in plans 19af266f with --only; plans/operations/neon_h29_package/item4_squeezing_floor/established_rows_item4.md edited in the working copy but NOT committed: it is an uncommitted intent-to-add entry of someone else). Not edited: decisions.md line 880 (a category list, not a path) and the 2026-12-21 decision line itself; CLAUDE.md cites no ip/ path. Remaining citations outside the 14: WORKSPACE.md, plans/logical_layer/md_audit_inventory_2026-11-19/F3_theory_paper_literature_ip_review.txt (file inventory), and the dated originals inside IP/.
