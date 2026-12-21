@@ -30,3 +30,32 @@ NOTE FOR THE USER: a folder `/home/varda/emulator/ip/` (lower case, NOT under gi
 
 ## D. References to the old paths (to be reported, not edited)
 14 files cite an ip/ path (list added at the move).
+
+## E. Moves executed 2026-12-21_2305 (files only; sha256 identical before and after)
+| old path | new path | sha256 (12) |
+|---|---|---|
+| ip/invention_disclosure_passive_bell_read_DRAFT_2026-11-15.md | IP/disclosure/invention_disclosure_passive_bell_read_DRAFT_2026-11-15.md | d7d761838035 |
+| ip/claim_inventory_DRAFT_2026-11-19.md | IP/claims/claim_inventory_DRAFT_2026-11-19.md | 82a43e3213c2 |
+| ip/prior_art_scan_passive_bell_read_2026-11-15.md | IP/prior_art/prior_art_scan_passive_bell_read_2026-11-15.md | 2ae1cb8c70c6 |
+| ip/exposure_audit_2026-11-19.md | IP/audits/exposure_audit_2026-11-19.md | 8394c7f3b36d |
+| ip/ip_passage_audit.md | IP/audits/ip_passage_audit.md | 1c0fb8153536 |
+| ip/ip_memo_unit_leader.md | IP/memos/ip_memo_unit_leader.md | e6b42b96e486 |
+| ip/ip_memo_unit_leader_v1.md | IP/memos/ip_memo_unit_leader_v1.md | 3d07b196c393 |
+
+Pointer stubs left at each old path: `ip/<name>.md.moved_to_IP.txt`. Counts: moved 7; not moved (needs the user) 4 groups (section B); not IP documents 3 (section C).
+
+## F. Files that still cite an old ip/ path (reported, NOT edited)
+- docs/decisions.md
+- docs/established_results.md
+- plans/operations/server_runbook_and_migration_2026-11-20.md
+- plans/operations/server_policy_proposal_2026-11-19.md
+- plans/operations/neon_h29_package/item4_squeezing_floor/established_rows_item4.md
+- plans/logical_layer/project_audit_fable_2026-11-19_annexes.md
+- plans/logical_layer/md_audit_F3_fable_2026-11-19.md
+- plans/logical_layer/cnet_overview.md
+- plans/logical_layer/established_results_snapshot_2026-11-19.md
+- plans/logical_layer/project_audit_fable_2026-11-19.md
+- plans/logical_layer/u3_passive_outer_read_SPEC.md
+- plans/paper/ip_passage_audit.md
+- plans/paper/mechanism_paper_safe_2026-11-19.md
+- plans/software/m3_bs_u2_SPEC.md
