@@ -1,0 +1,32 @@
+# IP folder MANIFEST (stage 1: LIST ONLY, nothing moved yet)
+
+CONFIDENTIAL / IP, internal (company only). Written 2026-12-21 22:56 JST by the Fable mechanism-map agent. Search: find + grep over CLAUDE.md, docs/, plans/ (literature, paper, operations, logical_layer), ip/, scratchpad/ for IP / invention / disclosure / filing / patent / claim inventory / prior art / exposure audit names.
+
+NOTE FOR THE USER: a folder `/home/varda/emulator/ip/` (lower case, NOT under git) already holds the IP documents. The order names a dedicated folder `IP/` with its own git repo; `ip/` and `IP/` differ only by case (clash on Windows / Drive copies). Planned: move the files of `ip/` into `IP/<topic>/`, leave pointer stubs in `ip/`.
+
+## A. To move (IP documents proper)
+| old path | title | file date | sha256 (12) | covers | planned new path |
+|---|---|---|---|---|---|
+| ip/invention_disclosure_passive_bell_read_DRAFT_2026-11-15.md | Invention disclosure (DRAFT): passive Bell-coupled parity reads and gate teleportation | 2026-11-19 | d7d761838035 | C-net / passive read / gate teleportation / factory layer features | IP/disclosure/ |
+| ip/claim_inventory_DRAFT_2026-11-19.md | Claim inventory (DRAFT) | 2026-11-19 | 82a43e3213c2 | technical claim elements for counsel | IP/claims/ |
+| ip/prior_art_scan_passive_bell_read_2026-11-15.md | Preliminary patent prior-art scan | 2026-11-15 | 2ae1cb8c70c6 | prior art for the passive read | IP/prior_art/ |
+| ip/exposure_audit_2026-11-19.md | Exposure audit | 2026-11-19 | 8394c7f3b36d | what left the machine / team | IP/audits/ |
+| ip/ip_passage_audit.md | IP passage audit of the logical-layer paper (2026-10-20) | 2026-10-20 | 1c0fb8153536 | paper passages: know-how vs claim elements | IP/audits/ |
+| ip/ip_memo_unit_leader.md | IP memo for the unit leader (EN/JP), SUPERSEDED annotation | 2026-11-19 | e6b42b96e486 | memo (numbers void per its own annotation) | IP/memos/ |
+| ip/ip_memo_unit_leader_v1.md | IP memo for the unit leader v1, SUPERSEDED annotation | 2026-11-19 | 3d07b196c393 | memo v1 (numbers withdrawn per its own annotation) | IP/memos/ |
+
+## B. Needs the user (ambiguous: NOT moved)
+| path | why ambiguous |
+|---|---|
+| plans/paper/ip_passage_audit.md (3fded527af24) | newer rewrite (2026-10-27, paper v4) of the passage audit; lives in the plans git repo and belongs to the paper track |
+| scratchpad/mm_v4_neon/ip_claim_inventory_draft_2026_11_29.md (7789d333d986) | Neon-origin claim inventory draft (DATA, not re-checked); copies in scratchpad/neon_handoff_20*/; scratchpad is not a document home |
+| plans/logical_layer/cnet_overview.md and the C-net / passive-read / BB144 / factory design records under plans/logical_layer, plans/operations | IP CONTENT but working design and run records cited by many other records: treated as technical records, not IP documents |
+| docs/ sections on IP (established_results U25, decisions) | registry text, not documents |
+
+## C. Not IP documents (name match only; not moved)
+- plans/logical_layer/cluster_flags_AB_G2_prereg_addendum4b/4c_disclosure_2026-11-20.md (pre-registration disclosures of deviations)
+- plans/logical_layer/md_audit_inventory_2026-11-19/F3_theory_paper_literature_ip_review.txt (file inventory)
+- scratchpad/ofc4_build/ip_try.py (integer programming script)
+
+## D. References to the old paths (to be reported, not edited)
+14 files cite an ip/ path (list added at the move).
