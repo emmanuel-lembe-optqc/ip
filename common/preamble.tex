@@ -1,0 +1,74 @@
+% Mechanism map: common preamble (pdflatex). CONFIDENTIAL/IP internal.
+\documentclass[10pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=22mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{xcolor,graphicx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,fit,backgrounds,decorations.pathreplacing}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=mmblue,urlcolor=mmblue]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+% ---- colours: one style for all figures (legend of the C-net read figure)
+\definecolor{mmblue}{HTML}{1F5FA8}   % on the QRL (simulated)
+\definecolor{mmorange}{HTML}{C8641B} % dedicated optics (values assumed)
+\definecolor{mmgreen}{HTML}{2E7D4F}  % classical numbers / software
+\definecolor{mmgrey}{HTML}{6B7280}
+\definecolor{mmbluel}{HTML}{E3EDF8}
+\definecolor{mmorangel}{HTML}{FBEBDD}
+\definecolor{mmgreenl}{HTML}{E2F2E8}
+
+% ---- page style: every page carries the confidentiality footer
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{IP document} (aligned with mechanism map \mapversion)}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\textbf{CONFIDENTIAL / IP --- internal, company only}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small\textbf{CONFIDENTIAL / IP --- internal, company only}}\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}}
+\newcommand{\mapversion}{v7.0 (2026-12-21)}
+
+% ---- evidence labels (defined in ch. 1)
+\newcommand{\lab}[1]{\textsf{\small[#1]}}
+\newcommand{\lD}{\lab{D}}      % derivation
+\newcommand{\lN}{\lab{N}}      % numerical evidence (model stated next to it)
+\newcommand{\lA}{\lab{A}}      % assumption
+\newcommand{\lC}{\lab{C}}      % conjecture
+\newcommand{\lL}{\lab{L}}      % literature (cited)
+\newcommand{\lM}{\lab{MEAS}}   % bench measurement
+\newcommand{\er}[1]{\textsf{\small ER-#1}}          % established_results id
+\newcommand{\logged}{\textsf{\small[logged, not established]}}
+\newcommand{\rec}[1]{\textsf{\footnotesize\nolinkurl{#1}}} % internal record name
+\newcommand{\e}[1]{\times 10^{#1}}
+
+\input{notation}
+
+% ---- mechanism entry: fixed five-field template
+\newcounter{mech}
+\newenvironment{mechanism}[2]{% #1 = id (e.g. M10), #2 = title
+  \par\medskip\noindent\refstepcounter{mech}%
+  \colorbox{mmbluel}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{#1\quad #2}}}\par\nobreak\smallskip
+  \begin{description}[leftmargin=1.9cm,style=nextline,font=\normalfont\itshape,itemsep=1pt,topsep=2pt]}
+  {\end{description}}
+\newcommand{\mstat}{\item[Statement]}
+\newcommand{\mwhy}{\item[Why]}
+\newcommand{\mcond}{\item[Conditions]}
+\newcommand{\msrc}{\item[Source]}
+\newcommand{\mnot}{\item[Does not say]}
+
+% ---- symbol table per chapter: \begin{symtab} \sym{$x$}{definition} ... \end{symtab}
+\newenvironment{symtab}{\par\smallskip\noindent\textbf{Symbols of this chapter}\par\nobreak
+  \small\begin{longtable}{@{}p{0.22\linewidth}p{0.74\linewidth}@{}}\toprule Symbol & Definition\\\midrule\endhead}
+  {\bottomrule\end{longtable}\normalsize}
+\newcommand{\sym}[3]{\phantomsection\label{sym:#1}#2 & #3\\} % \sym{key}{symbol}{definition}; \ref{sym:key} points to it
+
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\emergencystretch=2.5em
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{itemsep=1pt,topsep=2pt}

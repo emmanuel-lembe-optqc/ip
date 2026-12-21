@@ -1,0 +1,44 @@
+% R6 passive read (weight w = 6, the BB144 check weight), one mode position k.
+% Left: ONE of the six identical input blocks (same block as in the C-net w = 2 figure).
+% Right: the complete sum tree on g_1..g_6 (5 BS), as built by the registered network (pairwise unequal-ratio tree).
+\begin{tikzpicture}[x=0.92cm,y=0.92cm]
+ \ReadBlock{i}{10.3}
+ \node[nbox,anchor=west] at (0.1,14.05) {input block $i$, drawn once; \textbf{six identical blocks} $i = 1,\dots,6$};
+ \draw[opt,beam] (Ni.east) -- (8.3,10.3) node[olbl,anchor=west] {$g_i{=}(a_i{+}b_i)/\sqrt2$ to the sum tree};
+ % ---------------- sum tree
+ \begin{scope}[shift={(0.6,0)}]
+  \foreach \j/\y in {1/5,2/4,3/3,4/2,5/1,6/0} {\node[olbl,anchor=east] (g\j) at (0.35,\y) {$g_{\j}$};}
+  \BS{T12}{(2,5)}{50:50} \BS{T34}{(3.2,3)}{50:50} \BS{T56}{(4.4,1)}{50:50}
+  \BS{T14}{(7.2,5)}{50:50} \BS{TR}{(10.2,5)}{$\tfrac23{:}\tfrac13$}
+  \BSname{T12}{$T_{12}$} \BSname{T34}{$T_{34}$} \BSname{T56}{$T_{56}$} \BSname{T14}{$T_{1234}$} \BSname{TR}{$T_{R}$}
+  % layer 2: three pair BS, each with a west and a south input
+  \draw[opt,beam] (g1) -- (T12.west);  \draw[opt,beam] (g2) -- (2,4) -- (T12.south);
+  \draw[opt,beam] (g3) -- (T34.west);  \draw[opt,beam] (g4) -- (3.2,2) -- (T34.south);
+  \draw[opt,beam] (g5) -- (T56.west);  \draw[opt,beam] (g6) -- (4.4,0) -- (T56.south);
+  \HD{h12}{(2,6.05)}{p} \HD{h34}{(3.2,4.05)}{p} \HD{h56}{(4.4,2.05)}{p}
+  \draw[opt,beam] (T12.north) -- (h12); \draw[opt,beam] (T34.north) -- (h34); \draw[opt,beam] (T56.north) -- (h56);
+  \node[lbl,anchor=west] at (2.35,6.05) {$(g_1{-}g_2)/\sqrt2$};
+  \node[lbl,anchor=west] at (3.55,4.05) {$(g_3{-}g_4)/\sqrt2$};
+  \node[lbl,anchor=west] at (4.75,2.05) {$(g_5{-}g_6)/\sqrt2$};
+  % layer 3: BS on (s_12, s_34)
+  \draw[opt,beam] (T12.east) -- node[olbl,above,pos=0.6] {$s_{12}$} (T14.west);
+  \draw[opt,beam] (T34.east) -- (7.2,3) -- node[olbl,right,pos=0.4] {$s_{34}$} (T14.south);
+  \HD{h14}{(7.2,6.05)}{p} \draw[opt,beam] (T14.north) -- (h14);
+  \node[lbl,anchor=west] at (7.55,6.05) {$(s_{12}{-}s_{34})/\sqrt2$};
+  % layer 4: unequal BS on (s_1234 [weight 4], s_56 [weight 2])
+  \draw[opt,beam] (T14.east) -- node[olbl,above] {$s_{1234}$} (TR.west);
+  \draw[opt,beam] (T56.east) -- (10.2,1) -- node[olbl,right,pos=0.4] {$s_{56}$} (TR.south);
+  \HD{hR}{(11.8,5)}{q} \HD{hD}{(10.2,6.05)}{p}
+  \draw[opt,beam] (TR.east) -- (hR); \draw[opt,beam] (TR.north) -- (hD);
+  \node[lbl,anchor=west] at (10.55,6.05) {$\sqrt{\tfrac13}\,s_{1234}{-}\sqrt{\tfrac23}\,s_{56}$};
+  \node[lbl,anchor=north west] at (10.75,4.2) {root $=\sum_i g_i/\sqrt6$:\\[-1pt]with the six $d_i$ gives\\[-1pt]$Z_{b}^{\otimes 6}$ (frame bit $m$)};
+  \begin{scope}[on background layer]
+   \draw[mmorange,dashed,rounded corners=4pt,line width=0.6pt] (-0.45,-0.6) rectangle (13.4,6.75);
+  \end{scope}
+  \node[olbl,anchor=south west,font=\scriptsize\sffamily\itshape] at (-0.4,6.78) {sum tree of the partner network: 5 BS (four 50:50, one $\tfrac23{:}\tfrac13$), 5 $p$-homodynes + 1 $q$-homodyne};
+ \end{scope}
+ % software
+ \node[swbox,text width=3.3cm] (sw) at (13.3,12.8) {\textbf{Software (classical)}\\[2pt]joint frame decode of the 24 analog homodyne values of every position (12 from the $M_i$, 6 $d_i$, 6 tree outputs)\\[3pt]\textbf{output:} check bit\\$c = m + \sum_{i=1}^{6} z_i$\\+ Pauli frame of $B_1..B_6$\\[2pt]\emph{no feed-forward}};
+ \draw[cls,beam] (hR.north) -- ++(0,0.3) -| ([xshift=10mm]sw.south);
+ \MMlegend{(0,-1.1)}
+\end{tikzpicture}

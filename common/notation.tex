@@ -1,0 +1,23 @@
+% Notation macros: ONE macro per recurring symbol. Each macro is defined (with \sym{key}) in the global
+% notation table (ch. 1) and in the symbol table of each chapter that uses it. Add new symbols HERE.
+\newcommand{\dB}{\ensuremath{\,\mathrm{dB}}}
+\newcommand{\din}{\ensuremath{d_{\mathrm{in}}}}            % inner (surface / GKP-surface) code distance
+\newcommand{\dout}{d_{\mathrm{out}}}          % outer code distance
+\newcommand{\Dgkp}{\Delta}                    % GKP width parameter (conventions.md)
+\newcommand{\etaT}{\eta}                      % transmission / efficiency
+\newcommand{\vK}{v_{K}}                       % Knill-step decision variance contribution
+\newcommand{\vfib}{v_{\mathrm{fiber}}}        % variance added per long-delay-line pass
+\newcommand{\vhop}{v_{\mathrm{hop}}}          % variance added per short-delay-loop hop
+\newcommand{\vread}{v_{\mathrm{read}}}        % readout variance
+\newcommand{\vgate}{v_{\mathrm{gate}}}        % variance added by a gate (SUM)
+\newcommand{\vdata}{v_{\mathrm{data}}}        % decision variance of a data mode
+\newcommand{\vanc}{v_{\mathrm{anc}}}          % decision variance of an ancilla mode
+\newcommand{\pflip}{p}                        % odd-cell flip probability of one quadrature of one mode
+\newcommand{\Zb}{Z}                           % Bhattacharyya parameter
+\newcommand{\Kcad}{K}                         % read cadence: inner rounds between outer reads
+\newcommand{\Rwin}{R}                         % outer decoding window (number of outer rounds)
+\newcommand{\Pfail}{P_{\mathrm{fail}}}        % logical failure probability (normalisation stated at use)
+\newcommand{\ggap}{\gamma_{\mathrm{gap}}}     % soft-information exponent ratio of the inner gap
+\newcommand{\Lam}{\Lambda}                    % error-suppression factor per distance step d -> d+2
+\newcommand{\SUM}{\mathrm{SUM}}               % CV controlled-displacement gate (GKP CNOT)
+\newcommand{\sqpi}{\sqrt{\pi}}

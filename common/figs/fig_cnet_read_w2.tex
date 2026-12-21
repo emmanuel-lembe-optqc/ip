@@ -1,0 +1,20 @@
+% C-net read at weight w = 2 (data patches D_1, D_2), one mode position k. Full design: 9 BS, 8 HD.
+\begin{tikzpicture}[x=0.92cm,y=0.92cm]
+ \ReadBlock{1}{6.6}
+ \ReadBlock{2}{0}
+ % partner-network layer 2: sum BS on (g_1, g_2): west input g_1, south input g_2
+ \BS{T}{(10.2,6.6)}{50:50}
+ \draw[opt,beam] (N1.east) -- node[olbl,above,pos=0.55] {$g_1{=}(a_1{+}b_1)/\sqrt2$} (T.west);
+ \draw[opt,beam] (N2.east) -- (10.2,0) -- node[olbl,left,pos=0.5] {$g_2{=}$\\[-1pt]$(a_2{+}b_2)/\sqrt2$} (T.south);
+ \HD{hroot}{(11.8,6.6)}{q} \HD{hdiff}{(10.2,7.8)}{p}
+ \draw[opt,beam] (T.east) -- (hroot); \draw[opt,beam] (T.north) -- (hdiff);
+ \node[lbl,anchor=west] at (10.75,7.85) {$p$ of $(g_1{-}g_2)/\sqrt2$:\\[-1pt]$X_{a_1}X_{b_1}X_{a_2}X_{b_2}$};
+ \node[lbl,anchor=north west] at (10.6,6.25) {$q$ of $(g_1{+}g_2)/\sqrt2$:\\[-1pt]with $d_1,d_2$ gives $Z_{b_1}Z_{b_2}$\\[-1pt](frame bit $m$)};
+ \BSname{T}{$T$}
+ \node[olbl,anchor=south west,font=\scriptsize\sffamily\itshape] at (8.6,9.0) {partner network $=\{N_1,N_2,T\}$: 3 BS, 4 HD (3 $q$, 1 $p$)};
+ % software
+ \node[swbox,text width=3.3cm] (sw) at (13.7,2.9) {\textbf{Software (classical)}\\[2pt]joint frame decode of the 8 analog homodyne values of every position, rounded to the GKP grid\\[3pt]\textbf{output:} parity bit\\$c = m + z_1 + z_2$\\+ Pauli frame of $B_1,B_2$\\[2pt]\emph{no feed-forward}};
+ \draw[cls,beam] (hroot.east) -| ([xshift=9mm]sw.north);
+ \node[glbl,anchor=north] at (13.7,0.95) {all 8 homodyne values enter:\\[-1pt]$z_i$ from the pair at $M_i$, $d_i$,\\[-1pt]and the two outputs of $T$};
+ \MMlegend{(0,-3.6)}
+\end{tikzpicture}

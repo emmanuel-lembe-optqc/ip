@@ -1,0 +1,42 @@
+% Building blocks shared by the C-net read figure (w = 2) and the R6 passive read figure (w = 6).
+% \ReadBlock{i}{y}: everything that belongs to data patch D_i at one mode position:
+%   PA_i : Bell-pair BS, inputs = two GKP qunaughts, outputs = A_i (north, to the QRL) and a_i (east, partner)
+%   PB_i : Bell-pair BS, inputs = two GKP qunaughts, outputs = b_i (north, partner) and B_i (east, to the QRL)
+%   M_i  : Bell-measurement BS, inputs = D_i (west) and A_i (south), outputs -> HD q (east) and HD p (north)
+%   N_i  : partner-network layer 1, inputs = a_i (west) and b_i (south), outputs d_i -> HD q (north), g_i (east)
+% Mode count of the block: in 4 qunaughts + D_i = 5 modes; out: 4 homodyned (M_i x2, d_i, and g_i leaves to the
+% sum tree) + B_i back on the QRL. Nothing is created or dropped.
+\newcommand{\ReadBlock}[2]{%
+ \begin{scope}[shift={(0,#2)}]
+  % sources
+  \SRC{qa#1w}{(0.9,0)}{Q}  \SRC{qa#1s}{(3,-1.25)}{Q}
+  \SRC{qb#1w}{(4.55,-1.6)}{Q} \SRC{qb#1s}{(6,-2.75)}{Q}
+  % beam splitters
+  \BS{PA#1}{(3,0)}{50:50}   \BS{PB#1}{(6,-1.6)}{50:50}
+  \BS{M#1}{(3,2.1)}{50:50}  \BS{N#1}{(6,0)}{50:50}
+  % homodynes
+  \HD{hq#1}{(4.6,2.1)}{q} \HD{hp#1}{(3,3.2)}{p} \HD{hd#1}{(6,1.1)}{q}
+  % Bell-pair BS PA: two qunaught inputs
+  \draw[opt,beam] (qa#1w) -- (PA#1.west);  \draw[opt,beam] (qa#1s) -- (PA#1.south);
+  % Bell-pair BS PB: two qunaught inputs
+  \draw[opt,beam] (qb#1w) -- (PB#1.west);  \draw[opt,beam] (qb#1s) -- (PB#1.south);
+  % A_i waits on the QRL, then enters M_i from the south
+  \draw[qrl,beam] (PA#1.north) -- node[blbl,right,pos=0.45] {$A_{#1}$} (M#1.south);
+  \node[lbl,text=mmblue,anchor=east] at (2.8,1.0) {waits on the QRL\\[-1pt]($\ge 1$ inner round)};
+  % D_i enters M_i from the west
+  \draw[qrl,beam] (-0.9,2.1) -- (M#1.west);
+  \node[blbl,anchor=south west] at (-0.95,2.15) {data $D_{#1}$\\[-1pt]\textnormal{(GKP patch on the QRL)}};
+  % M_i outputs
+  \draw[opt,beam] (M#1.east) -- (hq#1); \draw[opt,beam] (M#1.north) -- (hp#1);
+  \node[lbl,anchor=west] at (4.95,2.1) {$q$ of $(D_{#1}{-}A_{#1})/\sqrt2$};
+  \node[lbl,anchor=west] at (3.4,3.2) {$p$ of $(D_{#1}{+}A_{#1})/\sqrt2$};
+  % partner halves into N_i
+  \draw[opt,beam] (PA#1.east) -- node[olbl,above] {$a_{#1}$} (N#1.west);
+  \draw[opt,beam] (PB#1.north) -- node[olbl,right] {$b_{#1}$} (N#1.south);
+  \draw[opt,beam] (N#1.north) -- (hd#1);
+  \node[lbl,anchor=west] at (6.38,1.1) {$q$ of $d_{#1}{=}(a_{#1}{-}b_{#1})/\sqrt2$};
+  % B_i back to the QRL
+  \draw[qrl,beam] (PB#1.east) -- (8.0,-1.6) node[blbl,anchor=west] {$B_{#1}$};
+  \node[lbl,text=mmblue,anchor=north west] at (7.0,-1.75) {carries the data on\\[-1pt](back on the QRL)};
+  \BSname{PA#1}{$P^A_{#1}$} \BSname{PB#1}{$P^B_{#1}$} \BSname{M#1}{$M_{#1}$} \BSname{N#1}{$N_{#1}$}
+ \end{scope}}

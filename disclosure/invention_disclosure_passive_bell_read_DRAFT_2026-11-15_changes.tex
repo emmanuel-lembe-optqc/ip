@@ -1,0 +1,15 @@
+\section{Change log of this document (2026-12-21)}
+\begin{longtable}{@{}p{0.30\linewidth}p{0.42\linewidth}p{0.22\linewidth}@{}}\toprule
+Original statement (Part II) & Statement that holds now & Because of\\\midrule\endhead
+Read ratios ``0.15x / 0.25x'' and ``0.18--0.29x'' (sections 4, 5) & obtained with mis-set decoder priors; replaced by 0.180 [0.171, 0.190] at 20\dB{} / $\Dgkp$ 0.10, $\din=3$ (\er{PR-1}); the 22\dB{} / $\Dgkp$ 0.15 ratio is \logged{} only and is not quoted & map M10, M16\\
+Patch-transfer ratios and the ``39--80\,\%'' figure (section 5) & not re-run with matched priors: not quoted; no distance content at $\din=5$ & map M16; reconciliation appendix\\
+``$10^{-6}$ yardstick'' (section 5) & a reference level, never a target & map conventions (ch.~1)\\
+Feature 5b ``to be measured'' (section 8) & measured at $\din=3$: 0.561 [0.516, 0.611] and 0.917 [0.843, 0.998] (\er{SB-18}) & map M10d\\
+Feature 5c basis ``10--80x fewer wrong frame bits by selection'' (section 8) & not supported as a logical gain: the measured selection gain at the read is close to 1 (\logged); the feature stays described, its evidence is withdrawn & original banner (e); map M10b\\
+``one beam splitter per data--resource mode pair'' and the network description (section 4) & unchanged in content; now drawn in full with every beam splitter's two inputs and two outputs (figures of Part I); counts per position $4w$ qunaughts, $5w-1$ beam splitters, $4w$ homodynes \lD & map Chapter 6\\
+``homodyne efficiency $\ge$ 0.95--0.99'', beam-splitter values (section 4) & all optics values are assumptions \lA{} (0.995 / 2\,mrad; $\eta_{\rm hd}$ 0.99); the simulations are most sensitive to $\eta_{\rm hd}$ (\er{PR-5}, \er{PR-17}); no ``requires'' wording & map section 6.3\\
+``describe today'' (section 4 title), other uses of ``today'' & read as ``near term'' & terminology\\
+Evidence of the read at engine level (absent) & variance-level inheritance for $w=2$--6 (\er{CL-7}, \er{CL-9}--\er{CL-11}); says nothing about logical rates & map M40\\
+\bottomrule\end{longtable}
+No feature was added, broadened or removed. Sections 7 (prior art), 9 (dates) and 10 (inventors) are unchanged
+and were not re-checked.

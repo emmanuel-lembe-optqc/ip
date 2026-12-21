@@ -1,0 +1,46 @@
+% Shared alignment block: definitions, notation and evidence exactly as in mechanism map v7.0 (commit 96ebe1e).
+\section{Labels and notation (as in the mechanism map)}
+Labels: \lD{} derivation; \lN{} numerical evidence, model named; \lL{} cited literature; \lA{} assumption (all
+hardware values of other teams); \lC{} conjecture; \logged{} = only in the chronological log.
+\er{XX-n} = row of the registry of established results. Rare events are quoted as one-sided 95\,\% bounds.
+Conventions: $\hbar=1$, vacuum variance $1/2$; GKP width $\Dgkp$ (peak variance $\Dgkp^2/2$); dB = source
+squeezing; 20\dB{} / $\Dgkp$ 0.10'' names an operating point; $\din$ = inner code distance; $w$ = weight of a
+read; QRL = quad-rail lattice (our processor); BS = beam splitter; HD = homodyne detector;
+AOFF idealized = $\etaT=T=0.999$ \lA. Near-term MoQuren: 5.2\dB{} source, 4.5\dB{} effective, no GKP sources, no
+AOFF, no PSA. GKP-source results are indicative (simplified models). $10^{-6}$ is a reference level, never a target.
+
+\section{The read, as the map states it (map Chapter 6)}
+Symbols: $D_i$ data patch $i=1..w$; $(A_i,a_i)$, $(B_i,b_i)$ the two GKP Bell pairs of $D_i$ (far ends $A_i$,
+$B_i$ on the QRL, partners $a_i$, $b_i$ in the partner network); $d_i=(a_i-b_i)/\sqrt2$, $g_i=(a_i+b_i)/\sqrt2$;
+$m$ the frame bit (value of $Z_b^{\otimes w}$); $z_i$ the Z-type outcome of the Bell measurement of $D_i$ against
+$A_i$; $c=m+\sum_i z_i$ the delivered parity; $\eta_{\rm hd}$ homodyne efficiency.
+Per mode position \lD: $2w$ Bell pairs from $4w$ qunaughts (one 50:50 BS each); partner network = one 50:50 BS on
+each $(a_i,b_i)$ and a tree of $w-1$ BS on the $g_i$; $w+1$ $q$-homodynes (the $d_i$ and the root) and $w-1$
+$p$-homodynes; the far ends carry the Choi state of the parity projector with a Pauli frame; no feed-forward
+displacement; each $D_i$ is Bell-measured against $A_i$ (one BS, two homodynes); $B_i$ carry the data on.
+Totals: $4w$ qunaughts, $5w-1$ BS, $4w$ HD per position ($w=2$: 8, 9, 8; $w=6$: 24, 29, 24).
+
+\begin{figure}[p]\centering\resizebox{\linewidth}{!}{\input{figs/fig_cnet_read_w2}}
+\caption{C-net read at weight 2, one mode position, full design (map Figure 6.1). Every beam splitter has two
+inputs (west, south) and two outputs (east, north): $P^A_i$, $P^B_i$: two qunaughts in, one far end and one
+partner out; $N_i$: $a_i$, $b_i$ in, $d_i$ ($q$-homodyne) and $g_i$ out; $T$: $g_1$, $g_2$ in, difference
+($p$-homodyne) and sum ($q$-homodyne) out; $M_i$: $D_i$, $A_i$ in, two homodynes out. Blue: on the QRL
+(simulated); orange: dedicated optics, values assumed \lA; green: classical.}\end{figure}
+\begin{figure}[p]\centering\resizebox{\linewidth}{!}{\input{figs/fig_r6_read}}
+\caption{R6 passive read (weight 6, the BB144 check weight), same layout (map Figure 6.2). Sum tree: $T_{12}$,
+$T_{34}$, $T_{56}$ (50:50) on $(g_1,g_2)$, $(g_3,g_4)$, $(g_5,g_6)$; $T_{1234}$ (50:50) on the sums $s_{12}$,
+$s_{34}$; $T_R$ ($\tfrac23{:}\tfrac13$) on $s_{1234}$ and $s_{56}$; five $p$-homodynes and one $q$-homodyne.}\end{figure}
+
+\section{Evidence that may be quoted (registry rows only)}
+\begin{center}\small\begin{tabular}{@{}p{0.47\linewidth}p{0.30\linewidth}p{0.17\linewidth}@{}}\toprule
+Statement \lN{} (model: shift-model executor unless stated) & Conditions & Row\\\midrule
+Weight-4 C-net parity read / best CNOT-tree read, total per-read failure: 0.180 [0.171, 0.190]; Z 0.147 [0.138, 0.157]; X 0.256 [0.235, 0.279] & $\din=3$, 20\dB{} / $\Dgkp$ 0.10, matched priors, zero storage, BS and HD values \lA & \er{PR-1}\\
+Six back-to-back reads: $E_6/(6E_1)=0.913$ [0.849, 0.985] & same, Z reads & \er{PR-18}\\
+Read excess $\din=5$ over $\din=3$: 0.36 [0.25, 0.47] & weight-4 Z read, fixed priors, per patch & \er{PR-10}\\
+Frame error per position at $w=6$: $8.1\e{-4}$ [7.9, 8.3]$\e{-4}$ (mode level) & tree network, BS 0.995 / 2\,mrad \lA, $\eta_{\rm hd}$ 0.99 \lA & \er{PR-15}\\
+Passive teleported CNOT / transversal CNOT: 0.561 [0.516, 0.611] (20\dB{} / 0.10); 0.917 [0.843, 0.998] (22\dB{} / 0.15) & $\din=3$ only, per CNOT location, totals & \er{SB-18}\\
+Read variance equals memory variance for $w=2,3,4,6$ (ratio within [0.99, 1.01]) & full-cluster engine, variance level, $\din=3$ & \er{CL-7}, \er{CL-9}--\er{CL-11}\\
+\bottomrule\end{tabular}\end{center}
+Not to be stated: a comparison with lattice surgery; any $\din=5$ read ratio; hardware language of the form
+requires / needs / threshold''; limits for GKP sources; any value of the original text that is not in this table
+(see the change log of the document).

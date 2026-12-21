@@ -1,0 +1,48 @@
+% One figure style for the whole map (legend of the C-net read figure):
+%   blue   = on the QRL (simulated)          orange = dedicated optics (values assumed [A])
+%   green  = classical numbers / software
+% Beam splitters are drawn ONLY through \BS, which creates the four ports:
+%   inputs  (name.west), (name.south)   outputs (name.east), (name.north)
+% so a beam splitter with fewer than two inputs or two outputs cannot be drawn by accident.
+\tikzset{
+  qrl/.style={draw=mmblue,line width=1.1pt},
+  opt/.style={draw=mmorange,line width=1.1pt},
+  cls/.style={draw=mmgreen,line width=0.8pt,dashed},
+  beam/.style={-{Latex[length=2.2mm]}},
+  bsbox/.style={draw=black!75,fill=white,line width=0.6pt,minimum size=5.2mm,inner sep=0pt,outer sep=0pt},
+  hd/.style={circle,draw=mmorange,fill=white,line width=0.9pt,minimum size=6.2mm,inner sep=0pt,font=\scriptsize\sffamily},
+  src/.style={rounded corners=2pt,draw=mmorange,fill=mmorangel,line width=0.8pt,font=\scriptsize\sffamily,inner sep=2.5pt,align=center},
+  swbox/.style={rounded corners=3pt,draw=mmgreen,fill=mmgreenl,line width=0.9pt,font=\scriptsize\sffamily,align=center,inner sep=4pt},
+  qbox/.style={rounded corners=2pt,draw=mmblue,fill=mmbluel,line width=0.8pt,font=\scriptsize\sffamily,align=center,inner sep=3pt},
+  obox/.style={rounded corners=2pt,draw=mmorange,fill=mmorangel,line width=0.8pt,font=\scriptsize\sffamily,align=center,inner sep=3pt},
+  gbox/.style={rounded corners=2pt,draw=mmgreen,fill=mmgreenl,line width=0.8pt,font=\scriptsize\sffamily,align=center,inner sep=3pt},
+  nbox/.style={rounded corners=2pt,draw=mmgrey,fill=white,line width=0.6pt,font=\scriptsize\sffamily,align=center,inner sep=3pt},
+  lbl/.style={font=\scriptsize\sffamily,align=center},
+  blbl/.style={font=\scriptsize\sffamily\bfseries,text=mmblue,align=center},
+  olbl/.style={font=\scriptsize\sffamily,text=mmorange,align=center},
+  glbl/.style={font=\scriptsize\sffamily,text=mmgreen,align=center},
+  flow/.style={-{Latex[length=2mm]},line width=0.7pt,draw=mmgrey},
+}
+% \BS{name}{(x,y)}{ratio label}: beam splitter; ports west/south = inputs, east/north = outputs
+\newcommand{\BS}[3]{%
+  \node[bsbox] (#1) at #2 {};
+  \draw[mmorange,line width=0.9pt] (#1.south west) -- (#1.north east);
+  \node[font=\tiny\sffamily,anchor=north west,inner sep=1pt] at (#1.south east) {#3};}
+% \HD{name}{(x,y)}{q|p}: one homodyne detector reads ONE mode in ONE quadrature
+\newcommand{\HD}[3]{\node[hd] (#1) at #2 {$#3$};}
+% \SRC{name}{(x,y)}{text}: squeezed / GKP source (OPA-based; planned hardware)
+\newcommand{\SRC}[3]{\node[src] (#1) at #2 {#3};}
+% legend: a horizontal strip, north west corner at the given coordinate
+\newcommand{\MMlegend}[1]{%
+  \begin{scope}[shift={#1}]
+   \draw[mmgrey,rounded corners=2pt,line width=0.5pt] (0,0) rectangle (16.2,-1.75);
+   \node[lbl,anchor=west,font=\scriptsize\sffamily\bfseries] at (0.15,-0.3) {Legend};
+   \draw[qrl] (1.5,-0.3) -- (2.3,-0.3); \node[lbl,anchor=west] at (2.4,-0.3) {on the QRL (simulated)};
+   \draw[opt] (6.3,-0.3) -- (7.1,-0.3); \node[lbl,anchor=west] at (7.2,-0.3) {dedicated optics (values assumed [A])};
+   \draw[cls] (12.0,-0.3) -- (12.8,-0.3); \node[lbl,anchor=west] at (12.9,-0.3) {classical numbers, software};
+   \node[src] at (0.55,-1.15) {Q}; \node[lbl,anchor=west] at (0.95,-1.15) {GKP qunaught source\\[-1pt](OPA-based, planned hardware)};
+   \BS{lgbs}{(5.3,-1.15)}{} \node[lbl,anchor=west] at (5.75,-1.15) {beam splitter: 2 inputs (west, south),\\[-1pt]2 outputs (east, north); ratio printed};
+   \HD{lghd}{(11.6,-1.15)}{q} \node[lbl,anchor=west] at (12.05,-1.15) {homodyne detector: one mode,\\[-1pt]one quadrature ($q$ or $p$)};
+  \end{scope}}
+% \BSname{bs}{text}: name tag of a beam splitter (used by the captions for the mode-by-mode check)
+\newcommand{\BSname}[2]{\node[font=\tiny\sffamily\bfseries,anchor=north east,inner sep=1.2pt] at (#1.south west) {#2};}
